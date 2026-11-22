@@ -1,0 +1,170 @@
+<mxfile host="app.diagrams.net" agent="OpenCode">
+  <diagram id="patterns-lab-3" name="Strategy + Factory Method">
+    <mxGraphModel dx="4841" dy="1295" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grpFactory" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#82b366;verticalAlign=top;align=left;fontStyle=1;fontSize=13;fontColor=#2f6e2f;spacingLeft=6;spacingTop=4;" value="Шаблон Factory Method (создание стратегий)" vertex="1">
+          <mxGeometry height="780" width="570" x="-40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="grpStrategy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#6c8ebf;verticalAlign=top;align=left;fontStyle=1;fontSize=13;fontColor=#1a4e7a;spacingLeft=6;spacingTop=4;" value="Шаблон Strategy (способы вывода)" vertex="1">
+          <mxGeometry height="780" width="660" x="620" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLoggerFactory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="«abstract» LoggerFactory" vertex="1">
+          <mxGeometry height="68" width="280" x="50" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mLoggerFactory" parent="clsLoggerFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ create_strategy() : LoggerStrategy {abstract}&#xa;+ create_logger() : Logger" vertex="1">
+          <mxGeometry height="44" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="clsConsoleFactory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="ConsoleLoggerFactory" vertex="1">
+          <mxGeometry height="48" width="280" x="50" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="mConsoleFactory" parent="clsConsoleFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ create_strategy() : LoggerStrategy" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="clsFileFactory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="FileLoggerFactory" vertex="1">
+          <mxGeometry height="100" width="280" x="50" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="aFileFactory" parent="clsFileFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="- file : Path" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sFileFactory" parent="clsFileFactory" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mFileFactory" parent="clsFileFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ __init__(file: str | Path = &quot;application.logs&quot;) : None&#xa;+ create_strategy() : LoggerStrategy" vertex="1">
+          <mxGeometry height="44" width="280" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="clsUpperFactory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" value="UpperFileLoggerFactory" vertex="1">
+          <mxGeometry height="100" width="280" x="50" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="aUpperFactory" parent="clsUpperFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="- file : Path" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sUpperFactory" parent="clsUpperFactory" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mUpperFactory" parent="clsUpperFactory" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ __init__(file: str | Path = &quot;application.logs&quot;) : None&#xa;+ create_strategy() : LoggerStrategy" vertex="1">
+          <mxGeometry height="44" width="280" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLoggerStrategy" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="«interface» LoggerStrategy" vertex="1">
+          <mxGeometry height="48" width="280" x="640" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mLoggerStrategy" parent="clsLoggerStrategy" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;fontStyle=3;" value="+ log(msg: str) : str" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLoggerConsole" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoggerConsole" vertex="1">
+          <mxGeometry height="48" width="280" x="640" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="mLoggerConsole" parent="clsLoggerConsole" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ log(msg: str) : str" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLoggerFile" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoggerFile" vertex="1">
+          <mxGeometry height="120" width="280" x="640" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="aLoggerFile" parent="clsLoggerFile" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="- file : Path" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sLoggerFile" parent="clsLoggerFile" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mLoggerFile" parent="clsLoggerFile" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ __init__(file: str | Path = &quot;application.log&quot;) : None&#xa;+ write(text: str) : None&#xa;+ log(msg: str) : str" vertex="1">
+          <mxGeometry height="64" width="280" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLoggerFileUpper" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoggerFileUpper" vertex="1">
+          <mxGeometry height="48" width="280" x="640" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="mLoggerFileUpper" parent="clsLoggerFileUpper" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ log(msg: str) : str  (переопределён)" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLogger" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" value="Logger  (контекст Strategy)" vertex="1">
+          <mxGeometry height="140" width="280" x="960" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="aLogger" parent="clsLogger" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="- strategy : LoggerStrategy" vertex="1">
+          <mxGeometry height="24" width="280" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sLogger" parent="clsLogger" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mLogger" parent="clsLogger" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="+ __init__(strategy: LoggerStrategy) : None&#xa;+ set_strategy(strategy: LoggerStrategy) : None&#xa;+ log(level: LogLevel, msg: str) : str&#xa;- _format(level: LogLevel, msg: str) : str" vertex="1">
+          <mxGeometry height="84" width="280" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="clsLogLevel" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=24;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" value="«enumeration» LogLevel" vertex="1">
+          <mxGeometry height="128" width="250" x="975" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="aLogLevel" parent="clsLogLevel" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;" value="TRACE&#xa;INFO&#xa;WARN&#xa;ERROR&#xa;FATAL" vertex="1">
+          <mxGeometry height="104" width="250" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="clsConsoleFactory" style="endArrow=block;endFill=0;html=1;rounded=0;exitX=0.75;exitY=0;entryX=0.75;entryY=1;dashed=1;entryDx=0;entryDy=0;exitDx=0;exitDy=0;" target="clsLoggerFactory">
+          <mxGeometry relative="1" x="0.2981" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="clsFileFactory" style="endArrow=block;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;dashed=1;" target="clsLoggerFactory">
+          <mxGeometry relative="1" x="-0.0434" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="480" />
+              <mxPoint x="30" y="480" />
+              <mxPoint x="30" y="280" />
+              <mxPoint x="190" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="clsUpperFactory" style="endArrow=block;endFill=0;html=1;rounded=0;entryX=0.091;entryY=1.096;dashed=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;" target="mLoggerFactory">
+          <mxGeometry relative="1" x="-0.4591" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="680" />
+              <mxPoint x="-10" y="680" />
+              <mxPoint x="-10" y="470" />
+              <mxPoint x="-10" y="250" />
+              <mxPoint x="75.48" y="250" />
+            </Array>
+            <mxPoint x="250" y="720" as="sourcePoint" />
+            <mxPoint x="250" y="198" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="clsLoggerConsole" style="endArrow=block;endFill=0;html=1;dashed=1;rounded=0;exitX=0.3;exitY=0;entryX=0.3;entryY=1;" target="clsLoggerStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="clsLoggerFile" style="endArrow=block;endFill=0;html=1;dashed=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clsLoggerStrategy">
+          <mxGeometry relative="1" x="-0.044" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="480" />
+              <mxPoint x="950" y="480" />
+              <mxPoint x="950" y="280" />
+              <mxPoint x="780" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="clsLoggerFileUpper" style="endArrow=block;endFill=0;html=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clsLoggerFile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="clsLogger" style="startArrow=diamond;startFill=1;endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="clsLoggerStrategy" value="strategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="clsLogger" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clsLogLevel" value="«use»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="clsConsoleFactory" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clsLoggerConsole" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="clsFileFactory" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clsLoggerFile" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="clsUpperFactory" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clsLoggerFileUpper" value="«create»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="clsLoggerFactory" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clsLoggerStrategy" value="create_strategy() : LoggerStrategy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="clsLoggerFactory" style="endArrow=open;html=1;dashed=1;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="clsLogger" value="create_logger() : Logger">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="55" />
+              <mxPoint x="1100" y="55" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
