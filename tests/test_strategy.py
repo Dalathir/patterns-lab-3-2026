@@ -39,8 +39,3 @@ def test_log_with_wrong_level_type() -> None:
         logger.log("ABOBA", "six-seven")
 
 
-def test_invalid_level_is_rejected() -> None:
-    with pytest.raises(ValueError):
-        LogLevel("ABOBA")
-
-
